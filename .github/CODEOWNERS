@@ -1,0 +1,33 @@
+# AIONEX Code Owners
+# These teams will be automatically assigned to PRs
+
+# Backend services
+/services/backend/ @aionex/backend-team
+/services/ai/ @aionex/ai-team
+/services/auth/ @aionex/auth-team
+
+# Frontend
+/apps/web/ @aionex/web-team
+/apps/mobile/ @aionex/mobile-team
+/apps/desktop/ @aionex/desktop-team
+
+# Shared packages
+/packages/ @aionex/core-team
+
+# Infrastructure
+/infrastructure/ @aionex/devops-team
+/database/ @aionex/devops-team
+
+# Documentation
+/docs/ @aionex/docs-team
+*.md @aionex/docs-team
+
+# CI/CD
+/.github/ @aionex/devops-team
+/scripts/ @aionex/devops-team
+
+# Configuration
+*.yml @aionex/devops-team
+*.yaml @aionex/devops-team
+*.json @aionex/devops-team
+Dockerfile* @aionex/devops-team

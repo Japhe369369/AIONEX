@@ -1,0 +1,99 @@
+# GitHub Labels Configuration
+
+labels:
+  # Type
+  - name: "bug"
+    color: "d73a4a"
+    description: "Something isn't working"
+  
+  - name: "enhancement"
+    color: "a2eeef"
+    description: "New feature or request"
+  
+  - name: "documentation"
+    color: "0075ca"
+    description: "Documentation improvements"
+  
+  - name: "security"
+    color: "b60205"
+    description: "Security-related issues"
+  
+  - name: "dependencies"
+    color: "0366d6"
+    description: "Pull requests that update dependencies"
+  
+  - name: "automated"
+    color: "d93f0b"
+    description: "Automated PRs (Dependabot, etc.)"
+  
+  # Priority
+  - name: "priority: high"
+    color: "b60205"
+    description: "High priority"
+  
+  - name: "priority: medium"
+    color: "fbca04"
+    description: "Medium priority"
+  
+  - name: "priority: low"
+    color: "0e8a16"
+    description: "Low priority"
+  
+  # Status
+  - name: "status: ready"
+    color: "c2e0c6"
+    description: "Ready for work"
+  
+  - name: "status: in progress"
+    color: "cccccc"
+    description: "Currently being worked on"
+  
+  - name: "status: needs review"
+    color: "fef2c0"
+    description: "Needs code review"
+  
+  - name: "status: blocked"
+    color: "e99695"
+    description: "Blocked by other issues"
+  
+  - name: "status: wontfix"
+    color: "ffffff"
+    description: "This will not be worked on"
+  
+  # Platform
+  - name: "platform: web"
+    color: "c5def5"
+    description: "Web platform"
+  
+  - name: "platform: mobile"
+    color: "c5def5"
+    description: "Mobile platform"
+  
+  - name: "platform: desktop"
+    color: "c5def5"
+    description: "Desktop platform"
+  
+  - name: "platform: backend"
+    color: "c5def5"
+    description: "Backend platform"
+  
+  - name: "platform: ai"
+    color: "c5def5"
+    description: "AI services"
+  
+  - name: "platform: infrastructure"
+    color: "c5def5"
+    description: "Infrastructure"
+  
+  # Good first issue
+  - name: "good first issue"
+    color: "7057ff"
+    description: "Good for newcomers"
+  
+  - name: "help wanted"
+    color: "008672"
+    description: "Help wanted"
+  
+  - name: "question"
+    color: "d876e3"
+    description: "Questions and discussions"

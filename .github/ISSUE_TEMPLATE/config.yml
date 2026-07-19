@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🤔 Ask a Question
+    url: https://github.com/aionex/aionex/discussions
+    about: Ask questions and discuss with other community members
+  - name: 📚 Documentation
+    url: https://docs.aionex.com
+    about: Check the documentation for answers
+  - name: 💡 Feature Request
+    url: https://github.com/aionex/aionex/discussions/new?category=ideas
+    about: Discuss feature ideas in the community first
+  - name: 🔒 Security Issue
+    url: mailto:security@aionex.com
+    about: Report security vulnerabilities via email
