@@ -16,32 +16,54 @@ out/
 
 # Dart/Flutter
 .dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
+.pub/
 pubspec.lock
-
-# IDE
+*.iml
 .idea/
 .vscode/
 *.swp
 *.swo
-*~
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Android
+*.apk
+*.dex
+*.class
+android/.gradle/
+android/local.properties
+android/app/**/*.iml
+
+# iOS
+*.xcworkspace
+*.xcuserstate
+Pods/
+Podfile.lock
+ios/.symlinks/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
+
+# Windows
+*.exe
+*.dll
+*.pdb
+windows/.vs/
+windows/Generated/
+windows/runner/Release/
+
+# Web
+dist/
+*.log
 .DS_Store
 
 # Environment files
 .env
 .env.local
 .env.*.local
-
-# Logs
-*.log
-logs/
-
-# Testing
-coverage/
-*.coverage
-*.test
+.env.production
+.env.development
 
 # Python
 __pycache__/
@@ -49,12 +71,9 @@ __pycache__/
 *.pyo
 *.pyd
 .Python
-pip-log.txt
-pip-delete-this-directory.txt
-.venv/
 venv/
-ENV/
 env/
+.venv/
 
 # Java
 *.class
@@ -64,41 +83,33 @@ env/
 target/
 *.iml
 .gradle/
-build/
-
-# Android
-*.apk
-*.dex
-*.lock
-gradle-app.setting
-!gradle-wrapper.jar
-.gradle/
-local.properties
-
-# iOS
-*.xcworkspace
-*.xcuserstate
-project.xcworkspace/
-xcuserdata/
-Pods/
-*.xcuserdatad
 
 # Terraform
 *.tfstate
 *.tfstate.*
 .terraform/
 terraform.tfvars
-override.tf
 
-# Docker
-*.pid
-*.pid.lock
-
-# Temporary files
-tmp/
-temp/
-*.tmp
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
 # OS files
 Thumbs.db
 Desktop.ini
+.DS_Store
+
+# Test coverage
+coverage/
+*.coverage
+*.test
+
+# Temp files
+tmp/
+temp/
+*.tmp
+*.log
+logs/
