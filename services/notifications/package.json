@@ -1,0 +1,26 @@
+{
+  "name": "aionex-notifications",
+  "version": "1.0.0",
+  "description": "Notifications service for AIONEX",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4",
+    "firebase-admin": "^11.11.0",
+    "nodemailer": "^6.9.7",
+    "twilio": "^4.19.3",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1",
+    "helmet": "^7.0.0",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0"
+  }
+}
