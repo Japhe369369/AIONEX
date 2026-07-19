@@ -1,30 +1,104 @@
-# Android
-*.apk
-*.dex
-*.class
-build/
-.gradle/
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
 
-# Windows
+# Build outputs
+build/
+dist/
+out/
 *.exe
 *.dll
 *.pdb
-bin/
-obj/
 
-# Web
-node_modules/
-dist/
-*.log
-
-# Backend
-*.pyc
-__pycache__/
-.env
-*.pid
+# Dart/Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
 
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
+*~
+.DS_Store
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Testing
+coverage/
+*.coverage
+*.test
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.venv/
+venv/
+ENV/
+env/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+*.iml
+.gradle/
+build/
+
+# Android
+*.apk
+*.dex
+*.lock
+gradle-app.setting
+!gradle-wrapper.jar
+.gradle/
+local.properties
+
+# iOS
+*.xcworkspace
+*.xcuserstate
+project.xcworkspace/
+xcuserdata/
+Pods/
+*.xcuserdatad
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+override.tf
+
+# Docker
+*.pid
+*.pid.lock
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
