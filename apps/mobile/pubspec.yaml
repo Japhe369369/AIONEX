@@ -1,5 +1,5 @@
 name: aionex_mobile
-description: AIONEX mobile application
+description: AIONEX mobile application - AI-powered cross-platform ecosystem
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,34 +10,26 @@ dependencies:
   flutter:
     sdk: flutter
   
+  # UI & Design
   cupertino_icons: ^1.0.6
+  
+  # State Management
   provider: ^6.0.5
-  shared_preferences: ^2.5.5
-  connectivity_plus: ^4.0.2
-  intl: ^0.20.3
-  url_launcher: ^6.1.14
-  flutter_riverpod: ^3.3.2
-  go_router: ^17.3.0
-  dio: ^5.10.0
-  flutter_secure_storage: ^10.3.1
-  uuid: ^4.6.0
-  logger: ^2.7.0
+  
+  # Utilities
+  intl: ^0.18.0
+  uuid: ^4.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
-  build_runner: ^2.15.1
+  flutter_lints: ^3.0.0
 
 flutter:
   uses-material-design: true
-
-  # Assets
   assets:
     - assets/images/
     - assets/icons/
     - assets/animations/
     - assets/audio/
     - assets/fonts/
-
-
