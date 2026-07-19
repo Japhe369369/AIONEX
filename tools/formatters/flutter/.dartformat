@@ -1,0 +1,5 @@
+# Flutter/Dart Formatter Settings
+# These settings are used by 'dart format'
+
+indent: 4
+line-length: 120

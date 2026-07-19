@@ -1,0 +1,38 @@
+[MASTER]
+ignore = tests
+ignore-patterns = __pycache__,*.pyc,.venv,venv
+
+[MESSAGES CONTROL]
+disable = C0111, C0103, R0903, R0201, W0622
+
+[BASIC]
+good-names = i,j,k,ex,Run,_,db,app,id,ok
+
+[FORMAT]
+max-line-length = 120
+indent-string = '    '
+
+[MISCELLANEOUS]
+notes = FIXME, XXX, TODO
+
+[SIMILARITIES]
+min-similarity-lines = 4
+ignore-signatures = yes
+
+[VARIABLES]
+init-import = yes
+
+[DESIGN]
+max-args = 10
+max-attributes = 15
+max-locals = 20
+
+[IMPORTS]
+allow-any-import-level = 3
+
+[TYPECHECK]
+generated-members = django, flask, requests, pytest
+
+[REPORTS]
+output-format = text
+evaluation = 10.0 - ((float(5 * error + warning + refactor + convention) / statement) * 10)

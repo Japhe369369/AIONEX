@@ -1,0 +1,19 @@
+[black]
+line-length = 120
+skip-string-normalization = true
+target-version = ['py311']
+include = '\\.pyi?$'
+extend-exclude = '''
+/(
+    \\.eggs
+  | \\.git
+  | \\.hg
+  | \\.mypy_cache
+  | \\.tox
+  | \\.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
