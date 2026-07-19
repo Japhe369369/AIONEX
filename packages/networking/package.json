@@ -1,0 +1,31 @@
+{
+  "name": "@aionex/networking",
+  "version": "1.0.0",
+  "description": "Shared networking utilities for AIONEX applications",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.2",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.10",
+    "@types/ws": "^8.5.10"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": ["networking", "http", "websocket", "api", "aionex"],
+  "author": "AIONEX Team",
+  "license": "MIT"
+}

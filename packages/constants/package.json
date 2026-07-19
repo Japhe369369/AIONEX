@@ -1,0 +1,22 @@
+{
+  "name": "@aionex/constants",
+  "version": "1.0.0",
+  "description": "Shared constants for AIONEX applications",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.2"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": ["constants", "enums", "aionex"],
+  "author": "AIONEX Team",
+  "license": "MIT"
+}
