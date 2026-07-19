@@ -1,0 +1,30 @@
+# Android
+*.apk
+*.dex
+*.class
+build/
+.gradle/
+
+# Windows
+*.exe
+*.dll
+*.pdb
+bin/
+obj/
+
+# Web
+node_modules/
+dist/
+*.log
+
+# Backend
+*.pyc
+__pycache__/
+.env
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
