@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'core/theme/theme.dart';
+import 'core/constants/app_constants.dart';
 
 void main() {
   runApp(const AionexApp());
@@ -10,24 +12,12 @@ class AionexApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'AIONEX',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.light,
-        ),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.dark,
-        ),
-      ),
-      home: const SplashScreen(),
+      title: AppConstants.appName,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
+      home: const SplashScreen(),
     );
   }
 }
@@ -346,10 +336,10 @@ class HomeScreen extends StatelessWidget {
           ),
           Text(
             subtitle,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 11,
               color: Colors.grey[600],
-              textAlign: TextAlign.center,
             ),
           ),
         ],
