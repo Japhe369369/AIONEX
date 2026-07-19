@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./services/backend
+      dockerfile: Dockerfile
+    container_name: aionex-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=database
+      - DB_PORT=5432
+      - DB_NAME=aionex
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+    depends_on:
+      - database
+    volumes:
+      - ./services/backend:/app
+      - /app/node_modules
+    networks:
+      - aionex-network
+
+  # AI Service
+  ai-service:
+    build:
+      context: ./services/ai
+      dockerfile: Dockerfile
+    container_name: aionex-ai
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MODEL_PATH=/app/models
+    volumes:
+      - ./services/ai:/app
+      - ./services/ai/models:/app/models
+    networks:
+      - aionex-network
+
+  # Database
+  database:
+    image: postgres:15-alpine
+    container_name: aionex-database
+    environment:
+      - POSTGRES_DB=aionex
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - aionex-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: aionex-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - aionex-network
+
+  # Nginx (Optional - for production)
+  nginx:
+    image: nginx:alpine
+    container_name: aionex-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/conf.d:/etc/nginx/conf.d
+      - ./apps/web/dist:/usr/share/nginx/html
+    depends_on:
+      - backend
+      - ai-service
+    networks:
+      - aionex-network
+
+networks:
+  aionex-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
