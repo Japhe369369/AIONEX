@@ -1,20 +1,22 @@
 -- =============================================
--- Migration: {MIGRATION_NAME}
--- Date: {DATE}
--- Author: {AUTHOR}
--- Description: {DESCRIPTION}
+-- MIGRATION: {MIGRATION_NAME}
+-- DATE: {DATE}
+-- AUTHOR: {AUTHOR}
+-- DESCRIPTION: {DESCRIPTION}
 -- =============================================
 
--- Up migration
+-- =============================================
+-- UP MIGRATION
+-- =============================================
 BEGIN;
 
--- Add your up migration SQL here
--- Example:
--- ALTER TABLE users ADD COLUMN phone VARCHAR(50);
+-- Add your migration SQL here
 
 COMMIT;
 
--- Down migration
+-- =============================================
+-- DOWN MIGRATION (Rollback)
+-- =============================================
 -- BEGIN;
--- ALTER TABLE users DROP COLUMN phone;
+-- Add your rollback SQL here
 -- COMMIT;
