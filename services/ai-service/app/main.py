@@ -1,15 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
+from app.api import health, models, datasets, uploads
 
-# Create FastAPI app with docs enabled
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description=settings.APP_DESCRIPTION,
     docs_url="/docs",
     redoc_url="/redoc",
-    openapi_url="/openapi.json",
 )
 
 # Configure CORS
@@ -21,7 +20,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Root endpoint
+# Include routers
+app.include_router(health.router, prefix="/api/v1", tags=["Health"])
+app.include_router(models.router, prefix="/api/v1/models", tags=["Models"])
+app.include_router(datasets.router, prefix="/api/v1/datasets", tags=["Datasets"])
+app.include_router(uploads.router, prefix="/api/v1/uploads", tags=["Uploads"])
+
 @app.get("/")
 async def root():
     return {
@@ -29,47 +33,13 @@ async def root():
         "version": settings.APP_VERSION,
         "status": "running",
         "docs": "/docs",
-        "redoc": "/redoc",
-        "health": "/health",
-        "api_health": "/api/v1/health",
-        "openapi": "/openapi.json"
+        "health": "/api/v1/health"
     }
 
-# Health check endpoint
 @app.get("/health")
 async def health_check():
     return {
         "status": "healthy",
         "service": settings.APP_NAME,
-        "version": settings.APP_VERSION,
-        "timestamp": "2026-07-20T18:14:00Z"
-    }
-
-# API Health check endpoint (for compatibility with API Gateway)
-@app.get("/api/v1/health")
-async def api_health_check():
-    return {
-        "status": "ok",
-        "service": settings.APP_NAME,
-        "version": settings.APP_VERSION,
-        "database": "connected",
-        "minio": "connected"
-    }
-
-# Alternative health endpoint
-@app.get("/api/health")
-async def api_health_alt():
-    return {
-        "status": "ok",
-        "service": settings.APP_NAME,
         "version": settings.APP_VERSION
     }
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(
-        "app.main:app",
-        host="0.0.0.0",
-        port=settings.PORT,
-        reload=settings.DEBUG
-    )
