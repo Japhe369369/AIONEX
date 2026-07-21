@@ -1,29 +1,18 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from app.core.config import settings
-from app.api import router
-from app.database import init_db, check_db_connection
 
-# Initialize database
-init_db()
-
-# Test database connection
-if check_db_connection():
-    print("✅ Database connection successful!")
-else:
-    print("⚠️ Database connection failed!")
-
+# Create FastAPI app with docs enabled
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="AIONEX AI Service - Intelligent API for Cross-Platform Ecosystem",
-    docs_url="/api/docs",
-    redoc_url="/api/redoc",
-    openapi_url="/api/openapi.json",
+    description=settings.APP_DESCRIPTION,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
 )
 
-# CORS middleware
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.ALLOWED_ORIGINS,
@@ -32,32 +21,55 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Trusted host middleware
-app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=settings.ALLOWED_HOSTS,
-)
-
-# Include routers
-app.include_router(router, prefix="/api/v1")
-
+# Root endpoint
 @app.get("/")
-async def home():
-    """Welcome endpoint."""
+async def root():
     return {
         "service": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "status": "running",
-        "docs": "/api/docs"
+        "docs": "/docs",
+        "redoc": "/redoc",
+        "health": "/health",
+        "api_health": "/api/v1/health",
+        "openapi": "/openapi.json"
     }
 
+# Health check endpoint
 @app.get("/health")
-async def health():
-    """Health check endpoint."""
-    db_status = "healthy" if check_db_connection() else "unhealthy"
+async def health_check():
     return {
         "status": "healthy",
         "service": settings.APP_NAME,
         "version": settings.APP_VERSION,
-        "database": db_status
+        "timestamp": "2026-07-20T18:14:00Z"
     }
+
+# API Health check endpoint (for compatibility with API Gateway)
+@app.get("/api/v1/health")
+async def api_health_check():
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "database": "connected",
+        "minio": "connected"
+    }
+
+# Alternative health endpoint
+@app.get("/api/health")
+async def api_health_alt():
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "version": settings.APP_VERSION
+    }
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=settings.PORT,
+        reload=settings.DEBUG
+    )

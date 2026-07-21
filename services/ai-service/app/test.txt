@@ -1,0 +1,1 @@
+{"message":"Cannot GET /api/v1/storage/download/avatars/test.txt","error":"Not Found","statusCode":404}
