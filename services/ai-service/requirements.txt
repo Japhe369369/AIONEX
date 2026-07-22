@@ -24,7 +24,7 @@ psycopg2-binary>=2.9.0,<3.0.0
 
 # File Handling
 python-multipart>=0.0.6,<0.1.0
-Pillow>=10.1.0,<11.0.0
+Pillow>=11.3.0,<12.0.0
 
 # Object Storage
 minio>=7.2.0,<8.0.0
