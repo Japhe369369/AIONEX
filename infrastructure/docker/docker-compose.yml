@@ -1,0 +1,185 @@
+# =============================================
+# AIONEX Infrastructure Docker Compose
+# =============================================
+
+services:
+  # =============================================
+  # API Gateway (NestJS)
+  # =============================================
+  api-gateway:
+    build:
+      context: ../../services/api-gateway
+      dockerfile: ../../infrastructure/docker/backend/Dockerfile
+    container_name: aionex-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=aionex
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=StrongPassword123
+      - MINIO_USE_SSL=false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - aionex-network
+    restart: unless-stopped
+
+  # =============================================
+  # AI Service (FastAPI)
+  # =============================================
+  ai-service:
+    build:
+      context: ../../services/ai-service
+      dockerfile: ../../infrastructure/docker/ai/Dockerfile
+    container_name: aionex-ai-service
+    ports:
+      - "5000:5000"
+    environment:
+      - ENVIRONMENT=development
+      - PORT=5000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/aionex
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=StrongPassword123
+      - MINIO_SECURE=false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    volumes:
+      - ../../storage:/app/storage
+    networks:
+      - aionex-network
+    restart: unless-stopped
+
+  # =============================================
+  # PostgreSQL Database
+  # =============================================
+  postgres:
+    build:
+      context: ../../infrastructure/docker/postgres
+      dockerfile: Dockerfile
+    container_name: aionex-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=aionex
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../../database/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - aionex-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =============================================
+  # Redis Cache
+  # =============================================
+  redis:
+    build:
+      context: ../../infrastructure/docker/redis
+      dockerfile: Dockerfile
+    container_name: aionex-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - aionex-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # =============================================
+  # MinIO Object Storage
+  # =============================================
+  minio:
+    build:
+      context: ../../infrastructure/docker/minio
+      dockerfile: Dockerfile
+    container_name: aionex-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=StrongPassword123
+    volumes:
+      - minio_data:/data
+      - ../../storage:/storage
+    networks:
+      - aionex-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # =============================================
+  # Nginx Reverse Proxy
+  # =============================================
+  nginx:
+    build:
+      context: ../../infrastructure/docker/nginx
+      dockerfile: Dockerfile
+    container_name: aionex-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - api-gateway
+      - ai-service
+      - minio
+    networks:
+      - aionex-network
+    restart: unless-stopped
+
+# =============================================
+# Networks
+# =============================================
+networks:
+  aionex-network:
+    driver: bridge
+    name: aionex-network
+
+# =============================================
+# Volumes
+# =============================================
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  minio_data:
+    driver: local

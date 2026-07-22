@@ -1,0 +1,26 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aionex-api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=10.129.116.187
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_DATABASE=aionex
+      - REDIS_HOST=10.129.116.187
+      - REDIS_PORT=6379
+      - MINIO_ENDPOINT=10.129.116.187
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=StrongPassword123
+      - MINIO_USE_SSL=false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

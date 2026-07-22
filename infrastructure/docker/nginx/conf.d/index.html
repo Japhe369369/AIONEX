@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIONEX Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 90%;
+        }
+        h1 { font-size: 3rem; margin-bottom: 10px; font-weight: 700; }
+        .subtitle { font-size: 1.2rem; opacity: 0.9; margin-bottom: 30px; }
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .service-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .service-card .name { font-weight: 600; font-size: 0.9rem; }
+        .version { margin-top: 30px; font-size: 0.8rem; opacity: 0.7; }
+        .status-badge {
+            display: inline-block;
+            background: #4CAF50;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AIONEX</h1>
+        <p class="subtitle">Intelligent Platform for AI-powered Solutions</p>
+        <div class="services">
+            <a href="/api/" class="service-card">
+                <div class="icon">⚙️</div>
+                <div class="name">API Gateway</div>
+            </a>
+            <a href="/ai/docs" class="service-card">
+                <div class="icon">🧠</div>
+                <div class="name">AI Service</div>
+            </a>
+            <a href="/minio/" class="service-card">
+                <div class="icon">📦</div>
+                <div class="name">MinIO Storage</div>
+            </a>
+            <a href="/health" class="service-card">
+                <div class="icon">❤️</div>
+                <div class="name">Health Check</div>
+            </a>
+        </div>
+        <div class="status-badge">✅ All Systems Operational</div>
+        <div class="version">v1.0.0 | Powered by AIONEX</div>
+    </div>
+</body>
+</html>

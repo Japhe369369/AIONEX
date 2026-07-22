@@ -1,7 +1,8 @@
+# app/storage/upload.py
 import os
-import json
-from typing import Optional, Dict, Any, BinaryIO, Union
-from fastapi import UploadFile, File, HTTPException
+import tempfile
+from typing import Optional, Dict, Any, Union, BinaryIO
+from fastapi import UploadFile, HTTPException
 from app.storage.client import get_minio_client
 import logging
 
@@ -13,145 +14,90 @@ async def upload_file(
     object_name: Optional[str] = None,
     metadata: Optional[Dict[str, str]] = None
 ) -> Dict[str, Any]:
-    """
-    Upload a file from FastAPI UploadFile
-    
-    Args:
-        bucket: Bucket name (avatars, documents, images, etc.)
-        file: FastAPI UploadFile object
-        object_name: Custom object name (optional)
-        metadata: Additional metadata
-    
-    Returns:
-        Dict with upload result
-    """
     client = get_minio_client()
-    bucket_name = client.get_bucket(bucket)
     
-    # Use original filename if no custom name provided
     if object_name is None:
         object_name = file.filename or 'unknown'
     
-    # Read file content
     content = await file.read()
     
-    # Prepare metadata
-    meta_data = metadata or {}
-    meta_data['content-type'] = file.content_type or 'application/octet-stream'
-    meta_data['original-filename'] = file.filename or 'unknown'
+    with tempfile.NamedTemporaryFile(delete=False, suffix='.tmp') as tmp_file:
+        tmp_file.write(content)
+        tmp_path = tmp_file.name
     
     try:
-        # Upload to MinIO
-        result = client.upload_buffer(
-            bucket= bucket,
-            data=content,
+        result = client.upload_file(
+            bucket=bucket,
+            file_path=tmp_path,
             object_name=object_name,
-            content_type=file.content_type or 'application/octet-stream',
-            metadata=meta_data
+            metadata=metadata or {}
         )
         
-        # Generate presigned URL
         url = client.get_presigned_url(bucket, object_name)
         
-        logger.info(f"File uploaded successfully: {bucket_name}/{object_name}")
+        logger.info(f"File uploaded: {bucket}/{object_name}")
         
         return {
             'success': True,
-            'bucket': bucket_name,
+            'bucket': bucket,
             'object_name': object_name,
             'size': len(content),
-            'content_type': file.content_type,
             'url': url,
-            'metadata': meta_data,
             'message': 'File uploaded successfully'
         }
     except Exception as e:
-        logger.error(f"Failed to upload file: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to upload file: {str(e)}")
+        logger.error(f"Upload failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
     finally:
-        await file.close()
-
+        os.unlink(tmp_path)
 
 async def upload_buffer(
     bucket: str,
-    data: Union[bytes, BinaryIO],
+    data: bytes,
     object_name: str,
     content_type: str = 'application/octet-stream',
     metadata: Optional[Dict[str, str]] = None
 ) -> Dict[str, Any]:
-    """
-    Upload bytes or file-like object to MinIO
-    
-    Args:
-        bucket: Bucket name
-        data: Bytes or file-like object
-        object_name: Object name in MinIO
-        content_type: MIME type
-        metadata: Additional metadata
-    
-    Returns:
-        Dict with upload result
-    """
     client = get_minio_client()
     
-    # If data is file-like object, read it
-    if hasattr(data, 'read'):
-        content = data.read()
-    else:
-        content = data
+    with tempfile.NamedTemporaryFile(delete=False, suffix='.tmp') as tmp_file:
+        tmp_file.write(data)
+        tmp_path = tmp_file.name
     
     try:
-        result = client.upload_buffer(
+        result = client.upload_file(
             bucket=bucket,
-            data=content,
+            file_path=tmp_path,
             object_name=object_name,
-            content_type=content_type,
             metadata=metadata or {}
         )
         
-        # Generate presigned URL
         url = client.get_presigned_url(bucket, object_name)
         
-        logger.info(f"Buffer uploaded successfully: {bucket}/{object_name}")
+        logger.info(f"Buffer uploaded: {bucket}/{object_name}")
         
         return {
             'success': True,
-            'bucket': client.get_bucket(bucket),
+            'bucket': bucket,
             'object_name': object_name,
-            'size': len(content),
-            'content_type': content_type,
+            'size': len(data),
             'url': url,
-            'metadata': metadata or {},
-            'message': 'File uploaded successfully'
+            'message': 'Buffer uploaded successfully'
         }
     except Exception as e:
-        logger.error(f"Failed to upload buffer: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to upload buffer: {str(e)}")
-
+        logger.error(f"Buffer upload failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        os.unlink(tmp_path)
 
 async def upload_model(
     bucket: str = 'models',
-    file: UploadFile = File(...),
+    file: UploadFile = None,
     model_name: Optional[str] = None,
     model_version: Optional[str] = None,
     framework: Optional[str] = None,
     metadata: Optional[Dict[str, str]] = None
 ) -> Dict[str, Any]:
-    """
-    Upload an AI model file
-    
-    Args:
-        bucket: Bucket name (default: models)
-        file: FastAPI UploadFile object
-        model_name: Name of the model
-        model_version: Version of the model
-        framework: Framework used (tensorflow, pytorch, etc.)
-        metadata: Additional metadata
-    
-    Returns:
-        Dict with upload result
-    """
-    # Prepare metadata
     meta_data = metadata or {}
     if model_name:
         meta_data['model_name'] = model_name
@@ -160,7 +106,6 @@ async def upload_model(
     if framework:
         meta_data['framework'] = framework
     
-    # Generate object name
     if model_name and model_version:
         object_name = f"{model_name}/{model_version}/{file.filename}"
     elif model_name:
@@ -170,25 +115,12 @@ async def upload_model(
     
     return await upload_file(bucket, file, object_name, meta_data)
 
-
 def upload_model_sync(
     bucket: str = 'models',
     file_path: str = '',
     object_name: Optional[str] = None,
     metadata: Optional[Dict[str, str]] = None
 ) -> Dict[str, Any]:
-    """
-    Upload an AI model file synchronously
-    
-    Args:
-        bucket: Bucket name (default: models)
-        file_path: Local file path
-        object_name: Custom object name (optional)
-        metadata: Additional metadata
-    
-    Returns:
-        Dict with upload result
-    """
     client = get_minio_client()
     
     if object_name is None:
@@ -202,14 +134,13 @@ def upload_model_sync(
             metadata=metadata or {}
         )
         
-        # Generate presigned URL
         url = client.get_presigned_url(bucket, object_name)
         
-        logger.info(f"Model uploaded successfully: {bucket}/{object_name}")
+        logger.info(f"Model uploaded: {bucket}/{object_name}")
         
         return {
             'success': True,
-            'bucket': client.get_bucket(bucket),
+            'bucket': bucket,
             'object_name': object_name,
             'size': os.path.getsize(file_path),
             'url': url,
@@ -217,5 +148,5 @@ def upload_model_sync(
             'message': 'Model uploaded successfully'
         }
     except Exception as e:
-        logger.error(f"Failed to upload model: {e}")
+        logger.error(f"Upload failed: {e}")
         raise

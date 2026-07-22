@@ -1,0 +1,14 @@
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+*.log
+.DS_Store
+*.db
+*.sqlite3
+.coverage
+.pytest_cache
+.mypy_cache

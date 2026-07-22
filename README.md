@@ -1,3 +1,5 @@
+<!-- Build Status Badge -->
+[![CI/CD Pipeline](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci.yml)
 # AIONEX
 
 AIONEX is an AI-powered cross-platform ecosystem designed to operate on Android, Windows, Web, and future AI operating systems.
@@ -73,3 +75,4 @@ MIT License - See LICENSE file for details
 ---
 
 **Phase 1-3 Complete: Flutter Workspace Configured ✅**
+

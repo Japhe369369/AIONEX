@@ -1,0 +1,21 @@
+# =============================================
+# PostgreSQL Docker Compose Override
+# =============================================
+# To use this, run:
+# docker compose -f docker-compose.yml -f postgres/docker-compose.override.yml up -d
+
+services:
+  postgres:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/conf:/etc/postgresql/conf:ro
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=aionex
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --locale=en_US.UTF-8
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf

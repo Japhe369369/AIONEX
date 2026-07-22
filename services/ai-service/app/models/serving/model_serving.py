@@ -9,17 +9,13 @@ from app.redis.client import get_redis_client
 logger = logging.getLogger(__name__)
 
 class ModelServing:
-    \"\"\"Serve AI models with caching\"\"\"
-
     def __init__(self):
         self.model_loader = ModelLoader()
         self.redis_client = get_redis_client()
-        self.cache_ttl = 3600  # 1 hour
+        self.cache_ttl = 3600
 
     def predict(self, model_name: str, input_data: Dict, version: str = 'latest') -> Dict[str, Any]:
-        \"\"\"Run prediction using a model\"\"\"
         try:
-            # Check cache first
             cache_key = f"model:prediction:{model_name}:{version}:{json.dumps(input_data, sort_keys=True)}"
             cached_result = self.redis_client.get(cache_key)
 
@@ -27,12 +23,10 @@ class ModelServing:
                 logger.info(f"Cache hit for {model_name}")
                 return json.loads(cached_result)
 
-            # Load model
             model = self.model_loader.load_model(model_name, version)
             if not model:
                 return {'error': f'Model {model_name} not found'}
 
-            # Simulate prediction (replace with actual model inference)
             result = {
                 'model': model_name,
                 'version': version,
@@ -41,7 +35,6 @@ class ModelServing:
                 'timestamp': time.time()
             }
 
-            # Cache the result
             self.redis_client.setex(cache_key, self.cache_ttl, json.dumps(result))
 
             logger.info(f"Prediction completed for {model_name}")
@@ -52,7 +45,6 @@ class ModelServing:
             return {'error': str(e)}
 
     def get_model_info(self, model_name: str, version: str = 'latest') -> Dict:
-        \"\"\"Get model information\"\"\"
         try:
             metadata = self.model_loader.get_model_metadata(model_name, version)
             if metadata:
@@ -73,7 +65,6 @@ class ModelServing:
             return {'error': str(e)}
 
     def list_available_models(self) -> list:
-        \"\"\"List all available models\"\"\"
         try:
             models = self.model_loader.list_models()
             result = []

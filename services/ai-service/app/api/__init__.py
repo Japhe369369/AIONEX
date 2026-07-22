@@ -1,7 +1,7 @@
-from fastapi import APIRouter
+# app/api/__init__.py
+from . import health
+from . import models
+from . import datasets
+from . import uploads
 
-router = APIRouter()
-
-@router.get("/test")
-async def test():
-    return {"message": "API is working"}
+__all__ = ['health', 'models', 'datasets', 'uploads']

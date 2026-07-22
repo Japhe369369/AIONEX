@@ -1,12 +1,5 @@
-\"\"\"
-Redis package for AIONEX AI Service.
-\"\"\"
+# app/redis/__init__.py
+from .client import get_redis_client
+from .cache import RedisCache
 
-from .client import RedisClient
-from .cache import RedisCache, cached
-
-__all__ = [
-    "RedisClient",
-    "RedisCache",
-    "cached",
-]
+__all__ = ['get_redis_client', 'RedisCache']

@@ -1,59 +1,49 @@
 version: 2
 updates:
-  # npm dependencies
+  # NPM dependencies (API Gateway)
   - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 10
-    versioning-strategy: "auto"
-    labels:
-      - "dependencies"
-      - "automated"
-
-  # npm dependencies for backend
-  - package-ecosystem: "npm"
-    directory: "/services/backend"
+    directory: "/services/api-gateway"
     schedule:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
-      - "backend"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
-  # npm dependencies for web
-  - package-ecosystem: "npm"
-    directory: "/apps/web"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "web"
-
-  # Python dependencies for AI services
+  # Python dependencies (AI Service)
   - package-ecosystem: "pip"
-    directory: "/services/ai"
+    directory: "/services/ai-service"
     schedule:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
-      - "ai"
+      - "python"
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Docker dependencies
   - package-ecosystem: "docker"
-    directory: "/"
+    directory: "/infrastructure/docker"
     schedule:
       interval: "weekly"
       day: "monday"
     labels:
       - "dependencies"
       - "docker"
+    commit-message:
+      prefix: "chore(docker)"
 
   # GitHub Actions dependencies
   - package-ecosystem: "github-actions"
@@ -64,3 +54,5 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    commit-message:
+      prefix: "chore(ci)"

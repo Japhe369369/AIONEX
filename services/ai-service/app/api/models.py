@@ -17,7 +17,6 @@ class PredictionRequest(BaseModel):
 
 @router.post('/predict')
 async def predict(request: PredictionRequest):
-    \"\"\"Run prediction using a model\"\"\"
     result = model_serving.predict(
         request.model_name,
         request.input_data,
@@ -27,17 +26,15 @@ async def predict(request: PredictionRequest):
         raise HTTPException(status_code=404, detail=result['error'])
     return result
 
-@router.get('/models')
+@router.get('')
 async def list_models():
-    \"\"\"List all available models\"\"\"
     return {
         'success': True,
         'data': model_serving.list_available_models()
     }
 
-@router.get('/models/{model_name}')
+@router.get('/{model_name}')
 async def get_model_info(model_name: str, version: Optional[str] = 'latest'):
-    \"\"\"Get model information\"\"\"
     info = model_serving.get_model_info(model_name, version)
     if 'error' in info:
         raise HTTPException(status_code=404, detail=info['error'])
@@ -46,7 +43,7 @@ async def get_model_info(model_name: str, version: Optional[str] = 'latest'):
         'data': info
     }
 
-@router.post('/models/upload')
+@router.post('/upload')
 async def upload_new_model(
     file: UploadFile = File(...),
     model_name: str = Form(...),
@@ -54,9 +51,7 @@ async def upload_new_model(
     framework: str = Form('tensorflow'),
     metadata: Optional[str] = Form(None)
 ):
-    \"\"\"Upload a new AI model\"\"\"
     try:
-        # Parse metadata
         meta_data = {}
         if metadata:
             import json
@@ -71,7 +66,6 @@ async def upload_new_model(
             metadata=meta_data
         )
 
-        # Save model metadata separately
         model_metadata = {
             'name': model_name,
             'version': version,
@@ -80,7 +74,6 @@ async def upload_new_model(
             'metadata': meta_data
         }
 
-        # Upload metadata to MinIO
         import json
         from io import BytesIO
         minio_client = model_loader.minio_client.client
@@ -89,7 +82,7 @@ async def upload_new_model(
 
         minio_client.put_object(
             'models',
-            f"{model_name}/{version}/metadata.json",
+            f'{model_name}/{version}/metadata.json',
             metadata_stream,
             len(metadata_json),
             content_type='application/json'
@@ -104,20 +97,17 @@ async def upload_new_model(
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@router.delete('/models/{model_name}/{version}')
+@router.delete('/{model_name}/{version}')
 async def delete_model(model_name: str, version: str):
-    \"\"\"Delete a model version\"\"\"
     try:
-        # Delete model files from MinIO
         minio_client = model_loader.minio_client.client
-        prefix = f"{model_name}/{version}/"
+        prefix = f'{model_name}/{version}/'
 
         objects = list(minio_client.list_objects('models', prefix=prefix, recursive=True))
         for obj in objects:
             if obj.object_name:
                 minio_client.remove_object('models', obj.object_name)
 
-        # Remove the version directory
         minio_client.remove_object('models', prefix.rstrip('/'))
 
         return {

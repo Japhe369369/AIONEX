@@ -10,23 +10,18 @@ from app.storage.client import get_minio_client
 logger = logging.getLogger(__name__)
 
 class ModelLoader:
-    \"\"\"Load AI models from MinIO storage\"\"\"
-
     def __init__(self):
         self.minio_client = get_minio_client()
         self.models_bucket = settings.MINIO_BUCKET_MODELS
         self.model_path = settings.AI_MODEL_PATH
 
     def load_model(self, model_name: str, version: str = 'latest') -> Optional[Dict[str, Any]]:
-        \"\"\"Load a model from MinIO\"\"\"
         try:
-            # Construct the model path
             if version == 'latest':
                 version = self._get_latest_version(model_name)
 
             object_name = f"{model_name}/{version}/model.json"
 
-            # Download model metadata
             response = self.minio_client.client.get_object(
                 self.models_bucket,
                 object_name
@@ -43,7 +38,6 @@ class ModelLoader:
             return None
 
     def load_model_file(self, model_name: str, file_name: str, version: str = 'latest') -> Optional[bytes]:
-        \"\"\"Load a model file from MinIO\"\"\"
         try:
             if version == 'latest':
                 version = self._get_latest_version(model_name)
@@ -66,7 +60,6 @@ class ModelLoader:
             return None
 
     def list_models(self) -> list:
-        \"\"\"List all available models\"\"\"
         try:
             objects = self.minio_client.client.list_objects(
                 self.models_bucket,
@@ -87,7 +80,6 @@ class ModelLoader:
             return []
 
     def get_model_versions(self, model_name: str) -> list:
-        \"\"\"Get all versions of a model\"\"\"
         try:
             objects = self.minio_client.client.list_objects(
                 self.models_bucket,
@@ -108,14 +100,12 @@ class ModelLoader:
             return []
 
     def _get_latest_version(self, model_name: str) -> str:
-        \"\"\"Get the latest version of a model\"\"\"
         versions = self.get_model_versions(model_name)
         if versions:
             return versions[-1]
         return 'latest'
 
     def get_model_metadata(self, model_name: str, version: str = 'latest') -> Optional[Dict]:
-        \"\"\"Get model metadata\"\"\"
         try:
             if version == 'latest':
                 version = self._get_latest_version(model_name)
