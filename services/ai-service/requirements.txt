@@ -23,7 +23,7 @@ redis>=5.0.0,<6.0.0
 psycopg2-binary>=2.9.0,<3.0.0
 
 # File Handling
-python-multipart>=0.0.6,<0.1.0
+python-multipart>=0.0.32,<0.1.0
 Pillow>=10.1.0,<11.0.0
 
 # Object Storage
